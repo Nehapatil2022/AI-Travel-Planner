@@ -1,0 +1,62 @@
+[
+  {
+    "id": "10775d413eb7469cacfd358160a967d5",
+    "user_id": "a9b8c7da64574ed19788056ae528049d",
+    "destination": "Goa",
+    "start_date": "2026-06-16",
+    "end_date": "2026-06-18",
+    "budget": "30000",
+    "travelers": "",
+    "interests": "food,beaches",
+    "notes": "hotel ideas",
+    "created_at": "2026-06-15T06:24:45Z"
+  },
+  {
+    "id": "5a1aea9fe9c04fdb9a7eb619b7d95dbc",
+    "user_id": "a9b8c7da64574ed19788056ae528049d",
+    "destination": "Mumbai",
+    "start_date": "2026-06-17",
+    "end_date": "2026-06-21",
+    "budget": "4000",
+    "travelers": "2",
+    "interests": "food,temple",
+    "stay_type": "hotel",
+    "experience_style": "shopping",
+    "pace": "balanced",
+    "notes": "",
+    "image_url": "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=900&q=80",
+    "created_at": "2026-06-15T07:01:31Z"
+  },
+  {
+    "id": "5125eba0be944b498ccd0d14167f1e7b",
+    "user_id": "a9b8c7da64574ed19788056ae528049d",
+    "destination": "Pune",
+    "start_date": "2026-06-16",
+    "end_date": "2026-06-18",
+    "budget": "10000",
+    "travelers": "1",
+    "interests": "food",
+    "stay_type": "hotel",
+    "experience_style": "mixed",
+    "pace": "balanced",
+    "notes": "",
+    "image_url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+    "created_at": "2026-06-15T13:44:40Z"
+  },
+  {
+    "id": "a9716c5bd3c4456c9a9a84f2b0bd8350",
+    "user_id": "c07735ef44e94531a3a3b6fd0231a14e",
+    "destination": "Manali",
+    "start_date": "2026-06-19",
+    "end_date": "2026-06-22",
+    "budget": "100000",
+    "travelers": "2",
+    "interests": "food",
+    "stay_type": "hotel",
+    "experience_style": "nature",
+    "pace": "balanced",
+    "notes": "",
+    "image_url": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80",
+    "created_at": "2026-06-18T06:19:53Z"
+  }
+]

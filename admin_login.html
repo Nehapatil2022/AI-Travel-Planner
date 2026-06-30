@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set title = "Admin Login" %}
+{% block content %}
+<section class="auth-panel image-auth">
+  <p class="eyebrow">Secure admin</p>
+  <h1>Admin Login</h1>
+  <form method="post" class="form" autocomplete="off">
+    <label>Username <input type="text" name="username" required autocomplete="off"></label>
+    <label>Password <input type="password" name="password" required autocomplete="new-password"></label>
+    <button class="button primary" type="submit">Login as Admin</button>
+  </form>
+</section>
+{% endblock %}

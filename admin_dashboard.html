@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set title = "Admin Dashboard" %}
+{% block content %}
+<section class="dashboard">
+  <section class="admin-hero">
+    <div>
+      <p class="eyebrow">Admin control room</p>
+      <h1>Travel Planner Overview</h1>
+      <p class="lede">Monitor users, trips, destinations, stay choices, local experiences, and weather-aware planning activity.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('admin_logout') }}">Logout</a>
+  </section>
+
+  <section class="admin-stats">
+    <article><strong>{{ stats.users }}</strong><span>Users</span></article>
+    <article><strong>{{ stats.trips }}</strong><span>Trips</span></article>
+    <article><strong>{{ stats.destinations }}</strong><span>Destinations</span></article>
+    <article><strong>{{ stats.days }}</strong><span>Total Days</span></article>
+  </section>
+
+  <div class="admin-grid">
+    <section class="panel">
+      <h2>View Users</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Created</th></tr></thead>
+          <tbody>
+            {% for item in users %}
+              <tr><td>{{ item.name }}</td><td>{{ item.email }}</td><td>{{ item.created_at }}</td></tr>
+            {% else %}
+              <tr><td colspan="3">No users registered.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel destination-panel">
+      <h2>Popular Destinations</h2>
+      {% if popular_destinations %}
+        <div class="destination-list">
+          {% for destination, count in popular_destinations %}
+            <div>
+              <span>{{ destination }}</span>
+              <strong>{{ count }} trip{{ "" if count == 1 else "s" }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty">No destination data yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>View Trips</h2>
+    <div class="admin-trip-grid">
+      {% for trip in trips %}
+        <article class="admin-trip-card">
+          <img src="{{ trip.image_url }}" alt="{{ trip.destination }} travel image">
+          <div>
+            <p class="eyebrow">{{ trip.user.name if trip.user else "Unknown user" }}</p>
+            <h3>{{ trip.destination }}</h3>
+            <p>{{ trip.start_date }} to {{ trip.end_date }} · {{ trip.days }} day(s)</p>
+            <dl>
+              <div><dt>Budget</dt><dd>{{ trip.budget or "Not set" }}</dd></div>
+              <div><dt>Stay</dt><dd>{{ trip.stay_type|title }}</dd></div>
+              <div><dt>Weather</dt><dd>{{ trip.weather.title }}</dd></div>
+              <div><dt>Interests</dt><dd>{{ trip.interests or "Not set" }}</dd></div>
+            </dl>
+          </div>
+        </article>
+      {% else %}
+        <p class="empty">No trips saved.</p>
+      {% endfor %}
+    </div>
+  </section>
+</section>
+{% endblock %}

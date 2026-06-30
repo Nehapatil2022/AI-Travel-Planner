@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% set title = "My Trips" %}
+{% block content %}
+<section class="dashboard">
+  <section class="dashboard-hero">
+    <div>
+      <p class="eyebrow">Welcome, {{ user.name }}</p>
+      <h1>Plan your next move</h1>
+      <p class="lede">Save destinations, refine the details, and let the chatbot turn your trip data into practical answers.</p>
+    </div>
+    <div class="stats">
+      <div><strong>{{ stats.count }}</strong><span>Trips</span></div>
+      <div><strong>{{ stats.destinations }}</strong><span>Places</span></div>
+      <div><strong>{{ stats.days }}</strong><span>Days</span></div>
+    </div>
+  </section>
+
+  <div class="dashboard-grid">
+    <section class="panel">
+      <h2>Create Trip Plan</h2>
+      <form method="post" class="form">
+        <label>Destination <input type="text" name="destination" placeholder="Paris, Goa, Tokyo" required></label>
+        <div class="split">
+          <label>Start date <input type="date" name="start_date" required></label>
+          <label>End date <input type="date" name="end_date" required></label>
+        </div>
+        <div class="split">
+          <label>Budget <input type="text" name="budget" placeholder="50000 INR"></label>
+          <label>Travelers <input type="number" name="travelers" min="1" placeholder="2"></label>
+        </div>
+        <div class="split">
+          <label>Stay type
+            <select name="stay_type">
+              <option value="hotel">Hotel</option>
+              <option value="resort">Resort</option>
+              <option value="homestay">Homestay</option>
+              <option value="hostel">Hostel</option>
+              <option value="apartment">Apartment</option>
+            </select>
+          </label>
+          <label>Trip pace
+            <select name="pace">
+              <option value="balanced">Balanced</option>
+              <option value="relaxed">Relaxed</option>
+              <option value="packed">Packed</option>
+              <option value="adventure">Adventure</option>
+            </select>
+          </label>
+        </div>
+        <label>Interests <input type="text" name="interests" placeholder="food, beaches, museums"></label>
+        <label>Experience style
+          <select name="experience_style">
+            <option value="mixed">Mixed local experiences</option>
+            <option value="culture">Culture and heritage</option>
+            <option value="food">Food discovery</option>
+            <option value="nature">Nature and views</option>
+            <option value="shopping">Markets and shopping</option>
+          </select>
+        </label>
+        <label>Notes <textarea name="notes" rows="4" placeholder="Hotel ideas, must-see places, transport notes"></textarea></label>
+        <button class="button primary" type="submit">Save Trip</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Advanced Travel Chatbot</h2>
+        <span class="status-dot">Live</span>
+      </div>
+      <div id="chatWindow" class="chat-window">
+        <div class="chat-bubble bot">Ask me: show photos for my trips, compare my trips, make itinerary, recommend hotels, local experiences, weather planning, packing list, or sources.</div>
+      </div>
+      <div class="quick-prompts">
+        <button type="button" data-prompt="Show all my trips">All trips</button>
+        <button type="button" data-prompt="Compare my trips">Compare</button>
+        <button type="button" data-prompt="Show photos for my trips">Photos</button>
+        <button type="button" data-prompt="Make an itinerary">Itinerary</button>
+        <button type="button" data-prompt="Recommend hotel and stay">Stay</button>
+        <button type="button" data-prompt="Local experiences">Local</button>
+        <button type="button" data-prompt="Weather based planning">Weather</button>
+        <button type="button" data-prompt="Give travel sources">Sources</button>
+        <button type="button" data-prompt="Packing list">Packing</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Ask about your trips or travel sources" autocomplete="off">
+        <button class="button primary" type="submit">Ask</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="trip-list">
+    <h2>Saved Trips</h2>
+    {% if trips %}
+      <div class="cards">
+        {% for trip in trips %}
+          <article class="trip-card">
+            <img class="trip-image" src="{{ trip.image_url }}" alt="{{ trip.destination }} travel image">
+            <div class="trip-card-body">
+            <div>
+              <h3>{{ trip.destination }}</h3>
+              <p>{{ trip.start_date }} to {{ trip.end_date }} · {{ trip.days }} day(s)</p>
+            </div>
+            <dl>
+              <div><dt>Budget</dt><dd>{{ trip.budget or "Not set" }}</dd></div>
+              <div><dt>Travelers</dt><dd>{{ trip.travelers or "Not set" }}</dd></div>
+              <div><dt>Stay</dt><dd>{{ trip.stay_type|title }}</dd></div>
+              <div><dt>Pace</dt><dd>{{ trip.pace|title }}</dd></div>
+              <div><dt>Interests</dt><dd>{{ trip.interests or "Not set" }}</dd></div>
+              <div><dt>Notes</dt><dd>{{ trip.notes or "None" }}</dd></div>
+            </dl>
+            <div class="recommendation-block">
+              <h4>Hotel and Stay Engine</h4>
+              {% for hotel in trip.hotels %}
+                <div class="mini-rec">
+                  <strong>{{ hotel.name }}</strong>
+                  <span>{{ hotel.why }}</span>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="recommendation-block">
+              <h4>Local Experience Discovery</h4>
+              {% for experience in trip.experiences %}
+                <div class="mini-rec">
+                  <strong>{{ experience.title }}</strong>
+                  <span>{{ experience.detail }}</span>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="weather-card">
+              <strong>{{ trip.weather.title }}</strong>
+              <span>{{ trip.weather.summary }}</span>
+              <small>{{ trip.weather.packing }}</small>
+            </div>
+            <form method="post" action="{{ url_for('delete_trip', trip_id=trip.id) }}">
+              <button class="button danger" type="submit">Delete</button>
+            </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No trips yet. Create your first plan above.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

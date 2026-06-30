@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "Register" %}
+{% block content %}
+<section class="auth-panel">
+  <h1>Register</h1>
+  <form method="post" class="form" autocomplete="off">
+    <label>Name <input type="text" name="name" required autocomplete="off"></label>
+    <label>Email <input type="email" name="email" required autocomplete="off"></label>
+    <label>Password <input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
+    <button class="button primary" type="submit">Create account</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Login here</a>.</p>
+</section>
+{% endblock %}

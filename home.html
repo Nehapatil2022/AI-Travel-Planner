@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set title = "AI Travel Planner" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Plan, save, and ask</p>
+    <h1>AI Travel Planner</h1>
+    <p class="lede">Build polished trip plans, get hotel and stay recommendations, discover local experiences, plan around weather, and ask a smarter travel assistant about every detail.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('register') }}">Create account</a>
+      <a class="button" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-label="Travel destination collage">
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80" alt="Open road travel view">
+    <div class="floating-card">
+      <span>Next plan</span>
+      <strong>Stay · Weather · Local</strong>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip">
+  <article>
+    <img src="https://www.hilton.com/im/en/HYDHDHI/25201659/hydhd-creekdrone.jpg?impolicy=crop&cw=4956&ch=3304&gravity=NorthWest&xposition=22&yposition=0&rw=640&rh=427" alt="Camera and travel map">
+    <h2>Hotel recommendation</h2>
+    <p>Choose a stay type and the app suggests central stays, local neighborhoods, and scenic options.</p>
+  </article>
+  <article>
+    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=600&q=80" alt="Mountain road landscape">
+    <h2>Local discovery</h2>
+    <p>Find food walks, culture stops, market trails, nature breaks, and activities based on interests.</p>
+  </article>
+  <article>
+    <img src="https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=600&q=80" alt="Laptop travel planning">
+    <h2>Weather planning</h2>
+    <p>Each trip gets rain, heat, cool-weather, or balanced planning advice with packing guidance.</p>
+  </article>
+</section>
+{% endblock %}
